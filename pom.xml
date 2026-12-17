@@ -10,6 +10,7 @@
     <packaging>pom</packaging>
     <modules>
         <module>task-1</module>
+        <module>task-2</module>
     </modules>
 
     <properties>
@@ -20,6 +21,7 @@
         <junit.version>5.11.0</junit.version>
         <assertj.version>3.27.7</assertj.version>
         <jetbrains.annotations.version>26.0.2</jetbrains.annotations.version>
+        <jackson.version>2.23.1</jackson.version>
     </properties>
 
     <dependencies>
@@ -32,6 +34,11 @@
             <groupId>org.jetbrains</groupId>
             <artifactId>annotations</artifactId>
             <version>${jetbrains.annotations.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
