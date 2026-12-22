@@ -5,15 +5,32 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
+import java.util.Objects;
 
 public class StudentJsonReaderTest {
+	String getDataFilePath() {
+		URI uri;
+		try {
+			uri = Objects.requireNonNull(Main.class.getResource("/students.json")).toURI();
+		}
+		catch (URISyntaxException e) {
+			throw new RuntimeException(e);
+		}
+
+		return Paths.get(uri).toString();
+	}
+
 	@Test
 	@DisplayName("Test Reading from JSON")
 	void whenReadingFromValidJsonFile_thenStudentsAreParsedCorrectly() {
 		List<Student> students;
 		try {
-			students = StudentJsonReader.readFromFile("Data/students.json");
+			students = StudentJsonReader.readFromFile(getDataFilePath());
 		}
 		catch (Exception e) {
 			throw new RuntimeException(e);
@@ -48,9 +65,15 @@ public class StudentJsonReaderTest {
 
 	@Test
 	@DisplayName("Test Read from file with unexpected data")
-	void whenReadingFromFileWithUnexpectedData_thenIOExceptionIsThrown() {
-		IOException e = Assertions.assertThrowsExactly(IOException.class, () -> StudentJsonReader.readFromFile("Data/emptyFile"));
+	void whenReadingFromFileWithUnexpectedData_thenIOExceptionIsThrown() throws URISyntaxException {
+		URI uri = Objects.requireNonNull(StudentJsonReaderTest.class.getResource("/emptyFile")).toURI();
+		Path path = Paths.get(uri);
+		String emptyFilePath = path.toString();
+		IOException e = Assertions.assertThrowsExactly(IOException.class, () -> StudentJsonReader.readFromFile(emptyFilePath));
 
-		Assertions.assertEquals("Unable to read data from file 'Data/emptyFile' or the file doesn't contain expected data", e.getMessage());
+		Assertions.assertEquals(
+				"Unable to read data from file '" + emptyFilePath + "' or the file doesn't contain expected data",
+				e.getMessage()
+		);
 	}
 }
