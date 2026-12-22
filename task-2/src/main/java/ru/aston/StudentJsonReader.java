@@ -20,34 +20,14 @@ public class StudentJsonReader {
 			throw new IOException("Unable to read file '" + filePath + "'" + " ensure the file exists and is readable");
 		}
 
-		InputStream iStream = Files.newInputStream(path);
-		ObjectMapper objectMapper = new ObjectMapper();
-		List<StudentDto> dtoList = objectMapper.readValue(iStream, new TypeReference<>() {});
-		if (dtoList == null || dtoList.isEmpty()) {
-			throw new IOException("Unable to read data from file '" + filePath + "'" + " or the file doesn't contain expected data");
-		}
+		try (InputStream iStream = Files.newInputStream(path)) {
+			ObjectMapper objectMapper = new ObjectMapper();
+			List<StudentDto> dtoList = objectMapper.readValue(iStream, new TypeReference<>() {});
+			if (dtoList == null || dtoList.isEmpty()) {
+				throw new IOException("Unable to read data from file '" + filePath + "'" + " or the file doesn't contain expected data");
+			}
 
-		return dtoList.stream().map(StudentDto::toModel).toList();
-	}
-
-	static class StudentDto {
-		public String id;
-		public String name;
-		public List<BookDto> books;
-
-		public Student toModel() {
-			return new Student(id, name, books.stream().map(BookDto::toModel).toList());
-		}
-	}
-
-	static class BookDto {
-		public String title;
-		public String author;
-		public int pages;
-		public int year;
-
-		public Book toModel() {
-			return new Book(title, author, pages, year);
+			return dtoList.stream().map(StudentDto::toModel).toList();
 		}
 	}
 }
