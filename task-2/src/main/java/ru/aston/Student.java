@@ -15,7 +15,7 @@ public class Student implements Comparable<Student> {
 	public Student(@NotNull String id, @NotNull String name, @NotNull List<Book> books) {
 		this.id = Objects.requireNonNull(id, "ID MUST be provided");
 		this.name = Objects.requireNonNull(name, "Name MUST be provided");
-		this.books = Objects.requireNonNull(List.copyOf(books), "Books MUST be provided");
+		this.books = List.copyOf(Objects.requireNonNull (books, "Books MUST be provided"));
 	}
 
 	@Override
@@ -32,7 +32,7 @@ public class Student implements Comparable<Student> {
 			return false;
 		}
 
-		return Objects.equals(id, otherStudent.id);
+		return Objects.equals(id, otherStudent.id) && Objects.equals(name, otherStudent.name) && Objects.equals(books, otherStudent.books);
 	}
 
 	@Override
