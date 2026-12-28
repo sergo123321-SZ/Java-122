@@ -6,7 +6,7 @@ import java.util.Comparator;
 import java.util.Objects;
 
 public class Barrel implements Comparable<Barrel> {
-	private final Comparator<Barrel> COMPARATOR = Comparator.comparingDouble(Barrel::getVolume)
+	private static final Comparator<Barrel> COMPARATOR = Comparator.comparingDouble(Barrel::getVolume)
 			.thenComparing(Barrel::getStoring)
 			.thenComparing(Barrel::getMaterial);
 
@@ -41,9 +41,10 @@ public class Barrel implements Comparable<Barrel> {
 			return false;
 		}
 
-		return Double.compare(volume, other.volume) == 0
-				&& Objects.equals(storing, other.storing)
-				&& Objects.equals(material, other.material);
+		return Double.compare(volume, other.volume) == 0 && Objects.equals(storing, other.storing) && Objects.equals(
+				material,
+				other.material
+		);
 	}
 
 	@Override

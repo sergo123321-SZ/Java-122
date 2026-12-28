@@ -10,17 +10,19 @@ import java.util.List;
 
 public class BarrelStorageProxy extends BaseBarrelStorage {
 	private final List<LimitedStorage> storages = new LinkedList<>();
-	BarrelStorageProxy() {
-		storages.add(new LimitedStorage());
+	private LimitedStorage activStorage;
+	public BarrelStorageProxy() {
+		activStorage = new LimitedStorage();
+		storages.add(activStorage);
 	}
 	@Override
 	public boolean store(@NotNull Barrel barrel) {
-		if (storages.getLast().store(barrel)){
+		if (activStorage.store(barrel)){
 			return true;
 		}
-		LimitedStorage newStorage = new LimitedStorage();
-		storages.add(newStorage);
+		activStorage = new LimitedStorage();
+		storages.add(activStorage);
 
-		return newStorage.store(barrel);
+		return activStorage.store(barrel);
 	}
 }
